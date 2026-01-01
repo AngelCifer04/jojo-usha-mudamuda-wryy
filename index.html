@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para la JoJo más Hermosa </title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+    <h2 class="glow-text">💖 Solo para ti 💖</h2>
+    <input type="text" id="user" placeholder="¿Cómo eres?">
+    <input type="password" id="pass" placeholder="¿Frase mágica?">
+    <button onclick="login()">Entrar</button>
+    <p id="login-msg"></p>
+</div>
+
+<!-- BIENVENIDA -->
+<div id="welcome-step" class="hidden">
+    <button id="start-button" class="main-btn" onclick="showMainContent()">
+        ✨ Toca para comenzar la experiencia ✨
+    </button>
+</div>
+
+<!-- CONTENIDO PRINCIPAL -->
+<div id="main-content" class="hidden">
+    <div class="container">
+        <h1 class="glow-text">✨ Para Ti, Querida Alelhy ✨</h1>
+        <p class="intro">
+            En este cierre de año,<br>
+            quiero que sepas algo importante…
+        </p>
+
+        <button class="main-btn" onclick="activateJojoEffects()">「押して…」</button>
+
+        <p id="beginning" class="hidden">
+            Esto es solo el comienzo… 💖
+        </p>
+
+        <div class="cards hidden" id="cards-panel">
+            <button class="card-btn" onclick="openCard(0)">Mi ultimo Emeral Splash 🍒</button>
+            <button class="card-btn" onclick="openCard(1)">Serenidad en el tiempo ⭐</button>
+            <button class="card-btn" onclick="openCard(2)">Rotacion sin final 🌀</button>
+            <button class="card-btn" onclick="openCard(3)">Espada de la Esperanza ⚔</button>
+        </div>
+
+        <button id="btn-final" class="hidden main-btn final-btn" onclick="showFinalMessage()">
+            Wryyyyyyyyyy 🦖
+        </button>
+    </div>
+</div>
+
+<!-- MODAL POEMAS -->
+<div id="modal" class="modal hidden">
+    <div class="modal-content">
+        <span class="close" onclick="closeCard()">×</span>
+        <img id="modal-img" alt="Dibujo">
+        <p id="modal-poem"></p>
+    </div>
+</div>
+
+<!-- MENSAJE FINAL -->
+<div id="new-year-msg" class="modal hidden">
+    <div class="modal-content final-box">
+        <h2 class="glow-text">Haz que tu propia leyenda sea tu mejor linaje</h2>
+        <p id="final-text"></p>
+        <button class="card-btn" onclick="location.reload()">ByeByeMuaMuaMuaaaa🫂💕</button>
+    </div>
+</div>
+
+<audio id="bg-music" src="openingnavi.mp3" loop></audio>
+<audio id="sfx" src="hierophant.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>

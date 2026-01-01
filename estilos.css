@@ -1,0 +1,157 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Trebuchet MS", sans-serif;
+    background: linear-gradient(120deg,
+        #1aff1a, #1a75ff, #ff1a1a,
+        #ff66cc, #b266ff, #ffd700);
+    background-size: 400% 400%;
+    animation: bgFlow 15s ease infinite;
+    text-align: center;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Fondo imagen */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("jojonavidad.jpg") center/cover no-repeat;
+    opacity: 0.15;
+    z-index: -1;
+}
+
+/* LOGIN + BIENVENIDA */
+#login-screen, #welcome-step {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    background: rgba(0,0,0,0.6);
+}
+
+.hidden {
+    display: none !important;
+    pointer-events: none;
+}
+
+input {
+    padding: 12px;
+    width: 240px;
+    border-radius: 15px;
+    border: none;
+    font-size: 1rem;
+}
+
+/* CONTENIDO */
+.container {
+    padding: 30px 15px;
+    max-width: 500px;
+    margin: auto;
+}
+
+.intro {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+/* BOTONES */
+.main-btn, .card-btn {
+    background: linear-gradient(45deg, gold, hotpink, cyan);
+    border: none;
+    border-radius: 30px;
+    padding: 14px 26px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px gold;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    transform: scale(1.08);
+}
+
+.cards {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.final-btn {
+    margin-top: 35px;
+    background: gold;
+    color: black;
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 12000;
+}
+
+.modal-content {
+    background: #111;
+    border-radius: 20px;
+    border: 2px solid gold;
+    padding: 20px;
+    max-width: 90%;
+}
+
+.modal-content img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+#modal-poem {
+    margin-top: 15px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+/* CIERRE */
+.final-box p {
+    font-size: 1.2rem;
+}
+
+/* TEXTO */
+.glow-text {
+    text-shadow: 0 0 10px gold;
+}
+
+/* JOJO */
+.menacing {
+    position: fixed;
+    top: -10%;
+    font-weight: bold;
+    pointer-events: none;
+    z-index: 5000;
+    animation: fall linear infinite;
+    text-shadow: 0 0 5px #fff, 0 0 10px #ff00de;
+}
+
+@keyframes fall {
+    to { transform: translateY(120vh); }
+}
+
+@keyframes bgFlow {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
